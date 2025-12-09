@@ -1,0 +1,47 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <UseWPF>true</UseWPF>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <ApplicationIcon>..\Resources\Images\app.ico</ApplicationIcon>
+    <AssemblyName>BilderrahmenAdmin</AssemblyName>
+    <RootNamespace>BilderrahmenAdmin</RootNamespace>
+    <Version>1.0.0</Version>
+    <Authors>deStevie - sgiT Solution Engineering</Authors>
+    <Company>sgiT Solution Engineering</Company>
+    <Product>Bilderrahmen WindowsAdmin</Product>
+    <Description>Bilderrahmen-Player und Windows-Admin-Tool</Description>
+    <Copyright>© 2025 sgiT Solution Engineering</Copyright>
+  </PropertyGroup>
+
+  <!-- NuGet Packages -->
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.2.2" />
+    <PackageReference Include="Microsoft.Extensions.Configuration" Version="8.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="8.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.Binder" Version="8.0.0" />
+    <PackageReference Include="System.Management" Version="8.0.0" />
+    <PackageReference Include="System.ServiceProcess.ServiceController" Version="8.0.0" />
+  </ItemGroup>
+
+  <!-- Config Files kopieren -->
+  <ItemGroup>
+    <Content Include="..\Config\appsettings.json" Link="appsettings.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
+  <!-- Logs Ordner erstellen -->
+  <Target Name="CreateLogsFolder" AfterTargets="Build">
+    <MakeDir Directories="$(OutputPath)logs" Condition="!Exists('$(OutputPath)logs')" />
+  </Target>
+
+  <!-- Resources -->
+  <ItemGroup>
+    <Resource Include="..\Resources\Images\**\*" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,170 @@
+<UserControl x:Class="BilderrahmenAdmin.Views.PlayerView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:BilderrahmenAdmin.ViewModels"
+             Background="{DynamicResource BackgroundBrush}">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Toolbar -->
+        <Border Grid.Row="0" Background="{DynamicResource SurfaceBrush}" Padding="15,10">
+            <StackPanel Orientation="Horizontal">
+                <Button Content="📁 Ordner" 
+                        Command="{Binding BrowseFolderCommand}"
+                        Style="{DynamicResource ToolButtonStyle}"
+                        ToolTip="Medien-Ordner auswählen"/>
+                <Button Content="🔄 Neu laden" 
+                        Command="{Binding RefreshMediaCommand}"
+                        Style="{DynamicResource ToolButtonStyle}"/>
+                <Separator Style="{DynamicResource VerticalSeparator}"/>
+                <TextBlock Text="Pfad:" 
+                           VerticalAlignment="Center" 
+                           Margin="5,0"
+                           FontWeight="SemiBold"
+                           Foreground="{DynamicResource TextSecondaryBrush}"/>
+                <TextBlock Text="{Binding MediaPath}" 
+                           VerticalAlignment="Center" 
+                           MaxWidth="400"
+                           TextTrimming="CharacterEllipsis"
+                           Foreground="{DynamicResource AccentBrush}"
+                           ToolTip="{Binding MediaPath}"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Media Display Area -->
+        <Grid Grid.Row="1" Background="Black" ClipToBounds="True">
+            <!-- Hintergrundbild (für Crossfade) -->
+            <Image x:Name="ImageBack"
+                   Stretch="{Binding StretchMode}"
+                   Opacity="0"/>
+
+            <!-- Vordergrundbild (für Crossfade) -->
+            <Image x:Name="ImageFront"
+                   Stretch="{Binding StretchMode}"
+                   Opacity="1"/>
+
+            <!-- Video-Anzeige -->
+            <MediaElement x:Name="VideoDisplay"
+                          LoadedBehavior="Manual"
+                          UnloadedBehavior="Stop"
+                          Stretch="{Binding StretchMode}"
+                          MediaEnded="VideoDisplay_MediaEnded"
+                          MediaOpened="VideoDisplay_MediaOpened"/>
+
+            <!-- Overlay Info -->
+            <Border VerticalAlignment="Bottom" 
+                    HorizontalAlignment="Left"
+                    Background="#88000000" 
+                    Padding="15,8"
+                    Margin="10"
+                    CornerRadius="5"
+                    Visibility="{Binding ShowFilename, Converter={StaticResource BoolToVisibilityConverter}}">
+                <TextBlock Text="{Binding CurrentMedia.FileName}" 
+                           Foreground="White" 
+                           FontSize="14"/>
+            </Border>
+
+            <!-- Kein Medien Hinweis -->
+            <TextBlock Text="Keine Medien gefunden. Bitte Ordner auswählen."
+                       Foreground="Gray"
+                       FontSize="18"
+                       HorizontalAlignment="Center"
+                       VerticalAlignment="Center"
+                       Visibility="{Binding MediaCount, Converter={StaticResource ZeroToVisibilityConverter}}"/>
+        </Grid>
+
+        <!-- Controls -->
+        <Border Grid.Row="2" Background="{DynamicResource SurfaceBrush}" Padding="20,15">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Linke Controls -->
+                <StackPanel Grid.Column="0" Orientation="Horizontal">
+                    <ToggleButton Content="🔀" 
+                                  IsChecked="{Binding Shuffle}"
+                                  ToolTip="Zufällige Reihenfolge"
+                                  Style="{DynamicResource ToggleButtonStyle}"/>
+                    <ToggleButton Content="{Binding SoundEnabled, Converter={StaticResource SoundToIconConverter}}" 
+                                  IsChecked="{Binding SoundEnabled}"
+                                  ToolTip="Sound an/aus"
+                                  Style="{DynamicResource ToggleButtonStyle}"/>
+                    <Border Background="{DynamicResource SurfaceLightBrush}" 
+                            CornerRadius="8" 
+                            Margin="10,0,0,0"
+                            Padding="2">
+                        <StackPanel Orientation="Horizontal">
+                            <RadioButton Content="📐" 
+                                         IsChecked="{Binding StretchMode, Converter={StaticResource StretchModeConverter}, ConverterParameter=Uniform}"
+                                         ToolTip="Bild anpassen (ganzes Bild sichtbar)"
+                                         Style="{DynamicResource StretchRadioStyle}"/>
+                            <RadioButton Content="⛶" 
+                                         IsChecked="{Binding StretchMode, Converter={StaticResource StretchModeConverter}, ConverterParameter=UniformToFill}"
+                                         ToolTip="Bildschirm füllen (kann abschneiden)"
+                                         Style="{DynamicResource StretchRadioStyle}"/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+
+                <!-- Mitte: Playback Controls -->
+                <StackPanel Grid.Column="1" Orientation="Horizontal">
+                    <Button Content="⏮" 
+                            Command="{Binding PreviousMediaCommand}"
+                            Style="{DynamicResource PlaybackButtonStyle}"
+                            ToolTip="Vorheriges"/>
+                    <Button Content="{Binding IsPlaying, Converter={StaticResource PlayPauseIconConverter}}" 
+                            Command="{Binding PlayPauseCommand}"
+                            Style="{DynamicResource PlaybackButtonStyle}"
+                            FontSize="28"
+                            Width="70"
+                            Height="55"
+                            ToolTip="Play/Pause"/>
+                    <Button Content="⏭" 
+                            Command="{Binding NextMediaCommand}"
+                            Style="{DynamicResource PlaybackButtonStyle}"
+                            ToolTip="Nächstes"/>
+                </StackPanel>
+
+                <!-- Rechte Controls -->
+                <StackPanel Grid.Column="2" 
+                            Orientation="Horizontal" 
+                            HorizontalAlignment="Right">
+                    <TextBlock Text="Intervall:" 
+                               VerticalAlignment="Center" 
+                               Margin="0,0,8,0"
+                               FontWeight="SemiBold"
+                               FontSize="13"
+                               Foreground="{DynamicResource TextPrimaryBrush}"/>
+                    <ComboBox SelectedValue="{Binding IntervalSeconds}" 
+                              Width="70"
+                              FontSize="13">
+                        <ComboBoxItem Content="3s" Tag="3"/>
+                        <ComboBoxItem Content="5s" Tag="5"/>
+                        <ComboBoxItem Content="10s" Tag="10"/>
+                        <ComboBoxItem Content="15s" Tag="15"/>
+                        <ComboBoxItem Content="30s" Tag="30"/>
+                        <ComboBoxItem Content="60s" Tag="60"/>
+                    </ComboBox>
+                    <Border Background="{DynamicResource PrimaryLightBrush}" 
+                            CornerRadius="4" 
+                            Padding="12,6"
+                            Margin="20,0,0,0">
+                        <TextBlock Text="{Binding CurrentInfo}" 
+                                   VerticalAlignment="Center"
+                                   FontSize="13"
+                                   FontWeight="SemiBold"
+                                   Foreground="{DynamicResource AccentBrush}"/>
+                    </Border>
+                </StackPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

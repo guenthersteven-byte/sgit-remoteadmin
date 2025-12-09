@@ -1,0 +1,28 @@
+<Application x:Class="BilderrahmenAdmin.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:helpers="clr-namespace:BilderrahmenAdmin.Helpers"
+             StartupUri="Views/MainWindow.xaml">
+    
+    <Application.Resources>
+        <ResourceDictionary>
+            <!-- Converters -->
+            <helpers:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter"/>
+            <helpers:InverseBoolConverter x:Key="InverseBoolConverter"/>
+            <helpers:IndexToBoolConverter x:Key="IndexToBoolConverter"/>
+            <helpers:PlayPauseIconConverter x:Key="PlayPauseIconConverter"/>
+            <helpers:SoundToIconConverter x:Key="SoundToIconConverter"/>
+            <helpers:BusyToTextConverter x:Key="BusyToTextConverter"/>
+            <helpers:ZeroToVisibilityConverter x:Key="ZeroToVisibilityConverter"/>
+            <helpers:FillScreenToStretchConverter x:Key="FillScreenToStretchConverter"/>
+            <helpers:StretchModeConverter x:Key="StretchModeConverter"/>
+            
+            <!-- Theme Resources -->
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Resources/Themes/Colors.xaml"/>
+                <ResourceDictionary Source="Resources/Themes/Styles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Application.Resources>
+    
+</Application>

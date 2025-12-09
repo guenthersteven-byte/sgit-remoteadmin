@@ -1,0 +1,312 @@
+<UserControl x:Class="BilderrahmenAdmin.Views.AdminView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="{DynamicResource BackgroundBrush}">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+    <Grid Margin="20">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- System Info Panel -->
+        <GroupBox Grid.Column="0" Grid.Row="0" Header="💻 System-Informationen" Margin="0,0,10,10">
+            <StackPanel Margin="10">
+                <Button Content="🔄 Aktualisieren" 
+                        Command="{Binding RefreshSystemInfoCommand}"
+                        HorizontalAlignment="Left"
+                        Margin="0,0,0,10"/>
+                
+                <Grid DataContext="{Binding SystemInfo}">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Grid.Row="0" Grid.Column="0" Text="Computer:" FontWeight="Bold"/>
+                    <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding ComputerName}" Margin="10,0,0,0"/>
+
+                    <TextBlock Grid.Row="1" Grid.Column="0" Text="Benutzer:" FontWeight="Bold"/>
+                    <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding UserName}" Margin="10,0,0,0"/>
+
+                    <TextBlock Grid.Row="2" Grid.Column="0" Text="OS:" FontWeight="Bold"/>
+                    <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding OsVersion}" Margin="10,0,0,0" TextWrapping="Wrap"/>
+
+                    <TextBlock Grid.Row="3" Grid.Column="0" Text="Domain:" FontWeight="Bold"/>
+                    <TextBlock Grid.Row="3" Grid.Column="1" Text="{Binding DomainInfo}" Margin="10,0,0,0" Foreground="{DynamicResource AccentBrush}"/>
+
+                    <TextBlock Grid.Row="4" Grid.Column="0" Text="Logon Server:" FontWeight="Bold"/>
+                    <TextBlock Grid.Row="4" Grid.Column="1" Text="{Binding LogonServer}" Margin="10,0,0,0"/>
+
+                    <TextBlock Grid.Row="5" Grid.Column="0" Text="Join-Typ:" FontWeight="Bold"/>
+                    <TextBlock Grid.Row="5" Grid.Column="1" Text="{Binding JoinType}" Margin="10,0,0,0" Foreground="{DynamicResource AccentBrush}"/>
+
+                    <TextBlock Grid.Row="6" Grid.Column="0" Text="CPU Kerne:" FontWeight="Bold"/>
+                    <TextBlock Grid.Row="6" Grid.Column="1" Text="{Binding ProcessorCount}" Margin="10,0,0,0"/>
+
+                    <TextBlock Grid.Row="7" Grid.Column="0" Text="RAM:" FontWeight="Bold"/>
+                    <TextBlock Grid.Row="7" Grid.Column="1" Margin="10,0,0,0">
+                        <Run Text="{Binding AvailableMemoryMB, StringFormat={}{0:N0} MB frei}"/>
+                        <Run Text=" / "/>
+                        <Run Text="{Binding TotalMemoryMB, StringFormat={}{0:N0} MB}"/>
+                        <Run Text=" ("/>
+                        <Run Text="{Binding MemoryUsagePercent, StringFormat={}{0:F1}%}"/>
+                        <Run Text=")"/>
+                    </TextBlock>
+
+                    <TextBlock Grid.Row="8" Grid.Column="0" Text="Uptime:" FontWeight="Bold"/>
+                    <TextBlock Grid.Row="8" Grid.Column="1" Text="{Binding Uptime, StringFormat={}{0:d\\.hh\\:mm}}" Margin="10,0,0,0"/>
+                </Grid>
+            </StackPanel>
+        </GroupBox>
+
+        <!-- Quick Tools -->
+        <GroupBox Grid.Column="1" Grid.Row="0" Header="🛠️ Quick Tools" Margin="10,0,0,10">
+            <StackPanel Margin="10">
+                <WrapPanel>
+                    <Button Content="📊 Task-Manager" Command="{Binding OpenTaskManagerCommand}" Margin="5" Width="130"/>
+                    <Button Content="🔌 Geräte-Manager" Command="{Binding OpenDeviceManagerCommand}" Margin="5" Width="130"/>
+                    <Button Content="⚙ Dienste" Command="{Binding OpenServicesCommand}" Margin="5" Width="130"/>
+                    <Button Content="💾 Datenträger" Command="{Binding OpenDiskManagementCommand}" Margin="5" Width="130"/>
+                    <Button Content="🖥️ CMD" Command="{Binding OpenCmdCommand}" Margin="5" Width="130"/>
+                    <Button Content="🌐 Netzwerk" Command="{Binding OpenNetworkConnectionsCommand}" Margin="5" Width="130"/>
+                    <Button Content="🎛️ Systemsteuerung" Command="{Binding OpenControlPanelCommand}" Margin="5" Width="130"/>
+                    <Button Content="🗝️ Registry" Command="{Binding OpenRegistryCommand}" Margin="5" Width="130" ToolTip="Registry Editor (regedit)"/>
+                </WrapPanel>
+                <Separator Margin="5,10"/>
+                <TextBlock Text="PowerShell" FontWeight="SemiBold" Margin="5,0,0,5"/>
+                <WrapPanel>
+                    <Button Content="💠 PS (User)" Command="{Binding OpenPowerShellUserCommand}" Margin="5" Width="130" ToolTip="PowerShell als aktueller Benutzer"/>
+                    <Button Content="🛡️ PS (Admin)" Command="{Binding OpenPowerShellAdminCommand}" Margin="5" Width="130" ToolTip="PowerShell als Administrator" Foreground="{DynamicResource WarningBrush}"/>
+                </WrapPanel>
+            </StackPanel>
+        </GroupBox>
+
+        <!-- Sysinternals Tools -->
+        <GroupBox Grid.Column="1" Grid.Row="1" Header="🔬 Sysinternals" Margin="10,10,0,0">
+            <StackPanel Margin="10">
+                <TextBlock Text="Microsoft Sysinternals Suite" Opacity="0.7" Margin="0,0,0,10"/>
+                <WrapPanel>
+                    <Button Content="🔍 Process Explorer" Command="{Binding OpenProcessExplorerCommand}" Margin="5" Width="140"/>
+                    <Button Content="📡 TCPView" Command="{Binding OpenTcpViewCommand}" Margin="5" Width="140"/>
+                    <Button Content="🚀 Autoruns" Command="{Binding OpenAutorunsCommand}" Margin="5" Width="140"/>
+                    <Button Content="📋 Process Monitor" Command="{Binding OpenProcMonCommand}" Margin="5" Width="140"/>
+                    <Button Content="🖥️ BGInfo" Command="{Binding OpenBgInfoCommand}" Margin="5" Width="140"/>
+                    <Button Content="📁 Disk2vhd" Command="{Binding OpenDisk2VhdCommand}" Margin="5" Width="140"/>
+                </WrapPanel>
+                <TextBlock Text="{Binding SysinternalsStatus}" 
+                           Foreground="{DynamicResource AccentBrush}" 
+                           Margin="5,10,0,0"/>
+            </StackPanel>
+        </GroupBox>
+
+        <!-- Netzwerk-Scanner -->
+        <GroupBox Grid.Column="0" Grid.ColumnSpan="2" Grid.Row="2" Header="🔎 Netzwerk-Scanner" Margin="0,10,0,0">
+            <StackPanel Margin="10">
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                    <TextBlock Text="Subnet:" VerticalAlignment="Center" Margin="0,0,8,0" FontWeight="SemiBold"/>
+                    <TextBox Text="{Binding ScanSubnet, UpdateSourceTrigger=PropertyChanged}" 
+                             Width="150" 
+                             VerticalContentAlignment="Center"
+                             ToolTip="z.B. 192.168.1"/>
+                    <TextBlock Text=".1-254" VerticalAlignment="Center" Margin="2,0,15,0" Opacity="0.7"/>
+                    <Button Content="🔍 Scan starten" Command="{Binding StartNetworkScanCommand}" Width="120" ToolTip="Subnet nach aktiven Geräten scannen"/>
+                    <Button Content="⏹ Stop" Command="{Binding StopNetworkScanCommand}" Width="70" Margin="5,0,0,0"/>
+                    <TextBlock Text="{Binding ScanProgress}" VerticalAlignment="Center" Margin="15,0,0,0" Foreground="{DynamicResource AccentBrush}"/>
+                </StackPanel>
+                <ScrollViewer MaxHeight="150" VerticalScrollBarVisibility="Auto">
+                    <ItemsControl ItemsSource="{Binding FoundDevices}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Background="{DynamicResource SurfaceLightBrush}" 
+                                        CornerRadius="4" 
+                                        Padding="10,5" 
+                                        Margin="0,2">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="120"/>
+                                            <ColumnDefinition Width="150"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Grid.Column="0" Text="{Binding IpAddress}" FontFamily="Consolas" Foreground="{DynamicResource AccentBrush}"/>
+                                        <TextBlock Grid.Column="1" Text="{Binding MacAddress}" FontFamily="Consolas" Opacity="0.8"/>
+                                        <TextBlock Grid.Column="2" Text="{Binding Hostname}" TextTrimming="CharacterEllipsis"/>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+            </StackPanel>
+        </GroupBox>
+
+        <!-- Ping Tool -->
+        <GroupBox Grid.Column="0" Grid.Row="1" Header="📡 Netzwerk-Diagnose" Margin="0,10,10,0">
+            <StackPanel Margin="10">
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                    <TextBox Text="{Binding NetworkHost, UpdateSourceTrigger=PropertyChanged}" 
+                             Width="180" 
+                             VerticalContentAlignment="Center"
+                             ToolTip="Hostname oder IP-Adresse"/>
+                    <Button Content="Ping" Command="{Binding DoPingCommand}" Margin="5,0,0,0" Width="60"/>
+                    <Button Content="Trace" Command="{Binding DoTracertCommand}" Margin="5,0,0,0" Width="60" ToolTip="Traceroute"/>
+                    <Button Content="DNS" Command="{Binding DoNslookupCommand}" Margin="5,0,0,0" Width="60" ToolTip="NSLookup"/>
+                </StackPanel>
+                <WrapPanel Margin="0,0,0,10">
+                    <Button Content="🔍 ARP-Tabelle" Command="{Binding ShowArpTableCommand}" Margin="0,0,5,0" Width="100" ToolTip="Zeigt ARP-Cache"/>
+                    <Button Content="📋 Netstat" Command="{Binding ShowNetstatCommand}" Margin="0,0,5,0" Width="100" ToolTip="Offene Verbindungen"/>
+                    <Button Content="🌐 IP-Config" Command="{Binding ShowIpConfigCommand}" Margin="0,0,5,0" Width="100" ToolTip="IP-Konfiguration"/>
+                </WrapPanel>
+                <ScrollViewer MaxHeight="120" VerticalScrollBarVisibility="Auto">
+                    <TextBlock Text="{Binding NetworkResult}" 
+                               FontFamily="Consolas"
+                               FontSize="11"
+                               Foreground="{DynamicResource AccentBrush}"
+                               TextWrapping="Wrap"/>
+                </ScrollViewer>
+            </StackPanel>
+        </GroupBox>
+
+        <!-- PSExec Remote Tools -->
+        <GroupBox Grid.Column="0" Grid.ColumnSpan="2" Grid.Row="3" Header="🖥️ PSExec Remote" Margin="0,10,0,0">
+            <StackPanel Margin="10">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="200"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="150"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="150"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    
+                    <TextBlock Grid.Column="0" Text="Remote-PC:" VerticalAlignment="Center" FontWeight="SemiBold" Margin="0,0,8,0"/>
+                    <TextBox Grid.Column="1" Text="{Binding RemoteHost, UpdateSourceTrigger=PropertyChanged}" 
+                             VerticalContentAlignment="Center" ToolTip="Hostname oder IP-Adresse"/>
+                    
+                    <TextBlock Grid.Column="2" Text="User:" VerticalAlignment="Center" Margin="15,0,8,0"/>
+                    <TextBox Grid.Column="3" Text="{Binding RemoteUser, UpdateSourceTrigger=PropertyChanged}" 
+                             VerticalContentAlignment="Center" ToolTip="Optional: Domain\User"/>
+                    
+                    <TextBlock Grid.Column="4" Text="Passwort:" VerticalAlignment="Center" Margin="15,0,8,0"/>
+                    <PasswordBox Grid.Column="5" x:Name="RemotePassword" VerticalContentAlignment="Center"/>
+                </Grid>
+                
+                <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                    <Button Content="🖥️ Remote CMD" Command="{Binding OpenRemoteCmdCommand}" Width="130" Margin="0,0,5,0" ToolTip="CMD auf Remote-PC öffnen"/>
+                    <Button Content="💠 Remote PS" Command="{Binding OpenRemotePowerShellCommand}" Width="130" Margin="0,0,5,0" ToolTip="PowerShell auf Remote-PC"/>
+                    <Button Content="🔄 Remote Neustart" Command="{Binding RemoteRestartCommand}" Width="130" Margin="0,0,5,0" ToolTip="Remote-PC neustarten" Foreground="{DynamicResource WarningBrush}"/>
+                    <Button Content="⏹ Remote Shutdown" Command="{Binding RemoteShutdownCommand}" Width="130" Margin="0,0,5,0" ToolTip="Remote-PC herunterfahren" Foreground="{DynamicResource WarningBrush}"/>
+                </StackPanel>
+                
+                <Grid Margin="0,10,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBox Grid.Column="0" Text="{Binding RemoteCommand, UpdateSourceTrigger=PropertyChanged}" 
+                             VerticalContentAlignment="Center" ToolTip="Befehl zum Ausführen"/>
+                    <Button Grid.Column="1" Content="▶ Ausführen" Command="{Binding ExecuteRemoteCommand}" Width="100" Margin="10,0,0,0"/>
+                </Grid>
+                
+                <ScrollViewer MaxHeight="100" VerticalScrollBarVisibility="Auto" Margin="0,10,0,0">
+                    <TextBlock Text="{Binding RemoteResult}" 
+                               FontFamily="Consolas" 
+                               FontSize="11"
+                               Foreground="{DynamicResource AccentBrush}"
+                               TextWrapping="Wrap"/>
+                </ScrollViewer>
+            </StackPanel>
+        </GroupBox>
+
+        <!-- Cleanup Tools -->
+        <GroupBox Grid.Column="0" Grid.ColumnSpan="2" Grid.Row="4" Header="🧹 System Cleanup" Margin="0,10,0,0">
+            <StackPanel Margin="10">
+                <TextBlock Text="User-Context (kein Admin erforderlich)" FontWeight="SemiBold" Foreground="{DynamicResource AccentBrush}" Margin="0,0,0,8"/>
+                <WrapPanel>
+                    <Button Content="🗑️ Temp-Dateien" Command="{Binding CleanTempFilesCommand}" Margin="5" Width="140" ToolTip="Benutzer Temp-Ordner leeren"/>
+                    <Button Content="📁 Downloads (alt)" Command="{Binding CleanOldDownloadsCommand}" Margin="5" Width="140" ToolTip="Downloads älter als 30 Tage"/>
+                    <Button Content="🌐 Browser-Cache" Command="{Binding CleanBrowserCacheCommand}" Margin="5" Width="140" ToolTip="Edge/Chrome/Firefox Cache"/>
+                    <Button Content="📋 Papierkorb" Command="{Binding EmptyRecycleBinCommand}" Margin="5" Width="140" ToolTip="Papierkorb leeren"/>
+                    <Button Content="🔍 Recent Files" Command="{Binding CleanRecentFilesCommand}" Margin="5" Width="140" ToolTip="Zuletzt verwendete Dateien"/>
+                    <Button Content="📊 Thumbnail Cache" Command="{Binding CleanThumbnailCacheCommand}" Margin="5" Width="140" ToolTip="Windows Thumbnail Cache"/>
+                </WrapPanel>
+                <Separator Margin="5,10"/>
+                <TextBlock Text="Admin-Context (UAC-Abfrage)" FontWeight="SemiBold" Foreground="{DynamicResource WarningBrush}" Margin="0,0,0,8"/>
+                <WrapPanel>
+                    <Button Content="🛡️ Windows Temp" Command="{Binding CleanWindowsTempCommand}" Margin="5" Width="140" ToolTip="C:\Windows\Temp leeren"/>
+                    <Button Content="🛡️ Prefetch" Command="{Binding CleanPrefetchCommand}" Margin="5" Width="140" ToolTip="Prefetch-Dateien löschen"/>
+                    <Button Content="🛡️ Windows Update" Command="{Binding CleanWindowsUpdateCommand}" Margin="5" Width="140" ToolTip="Update-Cache bereinigen"/>
+                    <Button Content="🛡️ Datenträgerberein." Command="{Binding OpenDiskCleanupCommand}" Margin="5" Width="140" ToolTip="Windows Datenträgerbereinigung"/>
+                </WrapPanel>
+                <TextBlock Text="{Binding CleanupStatus}" 
+                           Foreground="{DynamicResource AccentBrush}" 
+                           Margin="5,10,0,0"
+                           TextWrapping="Wrap"/>
+            </StackPanel>
+        </GroupBox>
+
+        <!-- Festplatten -->
+        <GroupBox Grid.Column="0" Grid.ColumnSpan="2" Grid.Row="5" Header="💿 Festplatten" Margin="0,10,0,0">
+            <ItemsControl ItemsSource="{Binding SystemInfo.Disks}" Margin="10">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <WrapPanel/>
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border BorderBrush="{DynamicResource BorderBrush}" 
+                                BorderThickness="1" 
+                                CornerRadius="5"
+                                Padding="10"
+                                Margin="0,0,10,10"
+                                MinWidth="300">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+                                <TextBlock Grid.Row="0">
+                                    <Run Text="{Binding Name}" FontWeight="Bold"/>
+                                    <Run Text="{Binding Label}"/>
+                                    <Run Text=" - "/>
+                                    <Run Text="{Binding FreeSpaceGB, StringFormat={}{0} GB frei}"/>
+                                    <Run Text=" / "/>
+                                    <Run Text="{Binding TotalSizeGB, StringFormat={}{0} GB}"/>
+                                </TextBlock>
+                                <ProgressBar Grid.Row="1" 
+                                             Value="{Binding UsagePercent}" 
+                                             Maximum="100"
+                                             Height="10"
+                                             Margin="0,5,0,0"/>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </GroupBox>
+    </Grid>
+    </ScrollViewer>
+</UserControl>
